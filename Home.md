@@ -1,33 +1,45 @@
-Welcome to the seisplot wiki!
+Welcome to the seisplot wiki (in progress)!
 
-# Custom plugins
+# Basic Usage
+
+After downloading this repo, execute **seisplot.py**. Click the 'Change Path' button to choose the location of seismogram files to plot. There are several example .efs files included in the **/efs sample files/** subdirectory. If there are no compatible seismogram files in the chosen directory, the 'Plot traces' button will be disabled.
+
+After selecting the location of files, click the 'Plot traces' button. 
+
+![seisplot layout](https://github.com/ivandevert/seisplot/blob/main/docs/GUI%20layout.png)
+
+
+# Custom Plugins
 
 seisplot has the ability to incorporate 'plugins' into itself. A plugin is simply a .py file consisting of a set of functions that can act on objects in the main seisplot program. Plugins allow seisplot to be more adaptable for a variety of uses. For example, the following are possible:
 * A plugin to calculate and plot expected arrival times of different phases based on travel time tables
 * A plugin to stack traces and plot the result
 * A plugin to plot station locations, hypocenter, etc.
 
-There are several required functions for each plugin, however not all functions require code inside them. 
-
-There is an example custom plugin called `sample_plugin` in the `plugins` folder for reference, and may be used as a template for new plugins. 
+There is an example plugin, **sample_plugin**, in the **plugins** folder for reference, and may be used as a template for new plugins. 
 
 ## Plugin Activation
 
-Plugins can be easily turned on and off. To activate plugins, edit config.ini and add each plugin name (comma separated) to the space after "config_active_plugins = ".
+Plugins can be easily turned on and off. To activate plugins, edit **config.ini** and add each plugin name (comma separated) to the space after `config_active_plugins = `.
 
-Example: `config_active_plugins = plugin_name_1, plugin_name_2, plugin_name_3`
+Example: to use the three plugins **mystery_plugin**, **fun_plugin**, and **useless_plugin**, the **config.ini** file should read,
+`config_active_plugins = mystery_plugin, fun_plugin, useless_plugin`
+
+Plugins are currently loaded alphabetically, but this may change later.
+
+## _self._ vs. _obs._ Prefixes
+
+In the **TracePlotFrame** class in **seisplot.py**, functions and attributes of the **TracePlotFrame** are accessed using the **self** prefix. Example: the `refresh()` function is accessed using `self.refresh()`
+
+Outside **seisplot.py**, like in plugins, functions and attributes of the **TracePlotFrame** are accessed using the **obj** prefix. Example: the `refresh()` function is accessed using `obj.refresh()`
 
 ## Required Functions and Attributes
 
-Plugins currently require the following attributes and functions:
+There are several required functions for each plugin, however not all functions require code inside them. The **obj** object refers to the **TracePlotFrame** class instance; anything stored in this instance can be accessed with this object. Plugins currently require the following attributes and functions:
 
-`frame_height`: Height of the plugin's row in the main window. 45 is a good amount for a single line
+`on_grid(obj, frame)`: This method is called in the main program when the GUI is initialized. Any buttons, text, radio buttons, etc. (tk or ttk objects) should be initialized to the **frame** object and gridded or packed here.
 
-For the functions, `obj` is a tk.Frame object.
-
-`on_grid(obj, frame)`: This method is called in the main program when the GUI is initialized. Any buttons, text, radio buttons, etc. (tk or ttk objects) should be initialized and gridded/packed here.
-
-`on_traceplotframe_init(obj)`: This method is called after on_grid() and just before seismogram files are loaded.
+`on_traceplotframe_init(obj)`: This method is called after `on_grid()` and just before seismogram files are loaded.
 
 `plugins_on_refresh_st_beginning(obj)`: This method is called before filtering
 
@@ -37,12 +49,18 @@ For the functions, `obj` is a tk.Frame object.
 
 `plugins_on_refresh_end(obj)`: This method is called after plotting
 
-Functions in the TracePlotFrame class can be called from the plugin by calling `obj.function_name()`.
+`frame_height`: Height of the plugin's row in the main window. 45 is a good amount for a single line
 
-# Variable explanations
-The following are accessed using the `self.` prefix (ex: the demean preference is stored as `self.pref_demean`).
+An empty **__init__.py** file must be in the plugin's folder
 
-There are several obspy Stream objects stored in the TracePlotFrame class instance:
+Functions in the **TracePlotFrame** class can be called from the plugin by calling `obj.function_name()`.
+
+# Variable Explanations
+
+The following subsections explain certain objects in **seisplot.py** whose contents may not be obvious.
+
+## **obspy.Stream** objects
+There are several **obspy.Stream** objects stored in the **TracePlotFrame** class instance:
 1. `self.st` is the original, unfiltered, unprocessed Stream
 2. `self.st_subset` is a copy of `self.st` with traces not matching distance and trace id filters removed.
 3. `self.st_pref` is a copy of `self.st_subset` with filters and other preferences applied
