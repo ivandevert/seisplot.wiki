@@ -1,7 +1,13 @@
 Welcome to the seisplot wiki!
 
 # Custom plugins
-There is an example custom plugin called `sample_plugin` in the `plugins` folder for reference, and may be used as a template for new plugins. Plugins currently require the following attributes and methods:
+There is an example custom plugin called `sample_plugin` in the `plugins` folder for reference, and may be used as a template for new plugins. 
+
+To activate plugins, edit config.ini and add each plugin name (comma separated) to the space after "config_active_plugins = ".
+
+Example: `config_active_plugins = plugin_name_1, plugin_name_2, plugin_name_3`
+
+Plugins currently require the following attributes and methods:
 
 `frame_height`: Height of the plugin's row in the main window. 45 is a good amount for a single line
 
