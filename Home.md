@@ -10,6 +10,10 @@ The rest of the section will refer to the following figure:
 
 ![seisplot layout](https://github.com/ivandevert/seisplot/blob/main/docs/GUI%20layout.png)
 
+## GUI layout
+
+The following sections describe the frames in the GUI.
+
 ### navbar_frame
 Includes buttons to go back to the start page, plot several external figures (record section, PSD, spectrogram, and filter response), and save the main figure.
 
