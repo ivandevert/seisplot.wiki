@@ -6,8 +6,27 @@ After downloading this repo, execute **seisplot.py**. Click the 'Change Path' bu
 
 After selecting the location of files, click the 'Plot traces' button. 
 
+The rest of the section will refer to the following figure:
+
 ![seisplot layout](https://github.com/ivandevert/seisplot/blob/main/docs/GUI%20layout.png)
 
+### navbar_frame
+Includes buttons to go back to the start page, plot several external figures (record section, PSD, spectrogram, and filter response), and save the main figure.
+
+### file_nav_frame
+Select the seismogram file here. The bottom shows the total number of files.
+
+### canvas_frame
+The main figure is plotted here.
+
+### trace_nav_frame
+The upper area allows for selection of a specific seismogram and lists the total number of traces in the file. The lower section allows for filtering out traces that don't meet certain station, distance, and signal-to-noise requirements.
+
+### canvas_nav_frame
+The 'Change time range' button allows for zooming in to specific parts of the plotted seismogram. While zoomed in, the scroll buttons allow for scrolling left or right while keeping the zoom level. The 'Reset zoom' button may be pressed to reset the zoom.
+
+### pref_frame
+Various detrend and filter options are displayed here.
 
 # Custom Plugins
 
